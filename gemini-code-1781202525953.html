@@ -1,0 +1,277 @@
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
+
+<div style="max-width:420px;margin:0 auto;font-family:'Inter',sans-serif;overflow:hidden;border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);">
+
+  <!-- Header -->
+  <div style="background:#0A0A0A;padding:22px 22px 20px;position:relative;overflow:hidden;">
+    <div style="position:absolute;bottom:-20px;right:-12px;font-family:'Bebas Neue',sans-serif;font-size:180px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.04);pointer-events:none;letter-spacing:-4px;white-space:nowrap;user-select:none;">FIT</div>
+    <div style="position:relative;z-index:1;">
+      <div style="font-family:'Inter',sans-serif;font-size:9px;font-weight:600;letter-spacing:5px;color:rgba(255,255,255,0.36);margin-bottom:10px;">PROJECT BLACK</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:0.88;color:#fff;letter-spacing:0.5px;">FIND YOUR<br>SIZE.</div>
+      <div style="height:0.5px;background:rgba(255,255,255,0.14);margin:14px 0 12px;"></div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.44);line-height:1.65;letter-spacing:0.2px;">Measure the fullest part of your hips. Enter that number below to get your perfect fit in both trousers and skirts.</div>
+    </div>
+  </div>
+
+  <!-- Measurement Input -->
+  <div style="background:var(--color-background-secondary);padding:20px 22px 18px;border-bottom:0.5px solid var(--color-border-tertiary);">
+    <div style="font-size:9px;font-weight:600;letter-spacing:3.5px;color:var(--color-text-secondary);margin-bottom:10px;">YOUR HIP MEASUREMENT</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="position:relative;flex:1;">
+        <input type="number" id="pb-hip" min="28" max="65" step="0.5" placeholder="e.g.  48"
+          style="width:100%;padding:13px 48px 13px 16px;font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--color-text-primary);background:var(--color-background-primary);border:1.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);outline:none;box-sizing:border-box;letter-spacing:1px;"
+          oninput="pbCalc(this.value)"/>
+        <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:600;color:var(--color-text-secondary);letter-spacing:1.5px;">IN</span>
+      </div>
+    </div>
+    <div style="margin-top:9px;font-size:9.5px;color:var(--color-text-secondary);line-height:1.6;">
+      💡 Measure around the fullest part of your hips, roughly 7–9 inches below your natural waist.
+    </div>
+  </div>
+
+  <!-- Size Results (hidden until input) -->
+  <div id="pb-results" style="display:none;background:var(--color-background-primary);padding:20px 22px;border-bottom:0.5px solid var(--color-border-tertiary);">
+    <div style="font-size:9px;font-weight:600;letter-spacing:3.5px;color:var(--color-text-secondary);margin-bottom:14px;">YOUR RECOMMENDED SIZES</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+      <!-- Trousers card -->
+      <div style="background:#0A0A0A;border-radius:var(--border-radius-md);padding:18px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:105px;box-sizing:border-box;">
+        <div style="font-size:8.5px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.38);margin-bottom:4px;">TROUSERS</div>
+        <div id="pb-psize" style="font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1;color:#fff;letter-spacing:1px;">—</div>
+        <div id="pb-phip" style="font-size:9px;color:rgba(255,255,255,0.36);margin-top:5px;letter-spacing:0.4px;">—</div>
+      </div>
+      <!-- Skirts card -->
+      <div style="background:#0A0A0A;border-radius:var(--border-radius-md);padding:18px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:105px;box-sizing:border-box;">
+        <div style="font-size:8.5px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.38);margin-bottom:4px;">SKIRTS</div>
+        <div id="pb-ssize" style="font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1;color:#fff;letter-spacing:1px;">—</div>
+        <div id="pb-ship" style="font-size:9px;color:rgba(255,255,255,0.36);margin-top:5px;letter-spacing:0.4px;">—</div>
+      </div>
+    </div>
+    <div id="pb-range-note" style="display:none;padding:10px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-sm);font-size:10px;color:var(--color-text-secondary);line-height:1.6;"></div>
+  </div>
+
+  <!-- Product Select + Pre-Order (hidden until input) -->
+  <div id="pb-preorder" style="display:none;background:var(--color-background-secondary);padding:20px 22px;border-bottom:0.5px solid var(--color-border-tertiary);">
+    <div style="font-size:9px;font-weight:600;letter-spacing:3.5px;color:var(--color-text-secondary);margin-bottom:14px;">SELECT YOUR PRODUCT</div>
+    <div style="display:flex;gap:8px;margin-bottom:0;">
+      <button id="pb-btn-t" onclick="pbSelect('t')" style="flex:1;padding:11px 6px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;border:1.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);">TROUSERS</button>
+      <button id="pb-btn-s" onclick="pbSelect('s')" style="flex:1;padding:11px 6px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;border:1.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);">SKIRTS</button>
+      <button id="pb-btn-b" onclick="pbSelect('b')" style="flex:1;padding:11px 6px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;border:1.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);">BOTH</button>
+    </div>
+
+    <!-- Message preview -->
+    <div id="pb-msgblock" style="display:none;margin-top:18px;">
+      <div style="font-size:9px;font-weight:600;letter-spacing:3.5px;color:var(--color-text-secondary);margin-bottom:8px;">YOUR PRE-ORDER MESSAGE</div>
+      <div id="pb-msgtext" style="font-size:12.5px;color:var(--color-text-primary);background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:13px 15px;line-height:1.65;white-space:pre-line;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+        <button onclick="pbWhatsApp()" style="padding:13px 8px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1.5px;background:#0A0A0A;color:#fff;border:none;border-radius:var(--border-radius-md);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span style="font-size:15px;">📱</span>WHATSAPP
+        </button>
+        <button id="pb-copybtn" onclick="pbCopy()" style="padding:13px 8px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1.5px;background:var(--color-background-primary);color:var(--color-text-primary);border:1.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span style="font-size:15px;">📋</span>COPY
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Size Chart (collapsible) -->
+  <div style="background:var(--color-background-primary);">
+    <button onclick="pbToggle()" style="width:100%;padding:14px 22px;font-size:9.5px;font-weight:600;letter-spacing:3px;color:var(--color-text-secondary);background:transparent;border:none;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;">
+      VIEW FULL SIZE SYSTEM CHART
+      <span id="pb-charticon" style="font-size:18px;color:var(--color-text-secondary);line-height:1;">+</span>
+    </button>
+    <div id="pb-chart" style="display:none;padding:18px 22px 22px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--color-text-primary);letter-spacing:1px;margin-bottom:10px;padding-bottom:6px;border-bottom:1.5px solid var(--text-primary);">TROUSERS</div>
+          <div id="pb-pchart"></div>
+        </div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--color-text-primary);letter-spacing:1px;margin-bottom:10px;padding-bottom:6px;border-bottom:1.5px solid var(--text-primary);">SKIRTS</div>
+          <div id="pb-schart"></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:10px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-sm);font-size:9.5px;color:var(--color-text-secondary);line-height:1.65;">
+        📐 Our custom sizing engine map features standard Missy stretch sizing and extended structural Plus sizes to ensure an exact fit without waistband gaping.
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="background:#0A0A0A;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="font-size:8px;font-weight:600;letter-spacing:4px;color:rgba(255,255,255,0.48);">ESSENTIALS FOR ESSENTIALS.</span>
+    <div style="display:flex;gap:4px;">
+      <div style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.28);"></div>
+      <div style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.28);"></div>
+      <div style="width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.28);"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // Missy + Image verified Plus sizing for Trousers
+  const PANTS = [
+    {size:"2",  hip:36  },{size:"4",  hip:37  },{size:"6",  hip:38  },
+    {size:"8",  hip:39  },{size:"10", hip:40  },{size:"12", hip:41.5},
+    {size:"14", hip:42.5},{size:"16", hip:44.5},{size:"18", hip:46  },
+    {size:"14 Plus", hip:48  },{size:"16 Plus", hip:49.5},
+    {size:"18 Plus", hip:51.5},{size:"20 Plus", hip:53.5},
+    {size:"22 Plus", hip:55.5},{size:"24 Plus", hip:57.5}
+  ];
+  
+  const SKIRTS = [
+    {size:"0",  hip:35  },{size:"2",  hip:36.5},{size:"4",  hip:37.5},
+    {size:"6",  hip:38.5},{size:"8",  hip:39.5},{size:"10", hip:40.5},
+    {size:"12", hip:42  },{size:"14", hip:43.5},{size:"16", hip:45  },
+    {size:"18", hip:45.5}
+  ];
+
+  let st = { hip:null, pr:null, sr:null, prod:null, msg:'' };
+
+  function findSize(chart, hip) {
+    for (let i=0;i<chart.length;i++) if (hip<=chart[i].hip) return chart[i];
+    return null;
+  }
+
+  window.pbCalc = function(val) {
+    const hip = parseFloat(val);
+    const valid = !isNaN(hip) && hip>=28 && hip<=68;
+    ['pb-results','pb-preorder'].forEach(id => {
+      document.getElementById(id).style.display = valid ? 'block' : 'none';
+    });
+    if (!valid) return;
+    st.hip = hip;
+    st.pr = findSize(PANTS, hip);
+    st.sr = findSize(SKIRTS, hip);
+
+    const pEl = document.getElementById('pb-psize');
+    const phEl = document.getElementById('pb-phip');
+    const sEl = document.getElementById('pb-ssize');
+    const shEl = document.getElementById('pb-ship');
+    const note = document.getElementById('pb-range-note');
+
+    // Trousers formatting & structural UI scaling
+    if(st.pr) {
+      pEl.textContent = st.pr.size;
+      pEl.style.fontSize = st.pr.size.includes('Plus') ? '34px' : '60px';
+      phEl.textContent = `fits up to ${st.pr.hip}"`;
+    } else {
+      pEl.textContent = '24+';
+      pEl.style.fontSize = '60px';
+      phEl.textContent = 'Contact us';
+    }
+
+    // Skirts formatting
+    if(st.sr) {
+      sEl.textContent = st.sr.size;
+      sEl.style.fontSize = '60px';
+      shEl.textContent = `fits up to ${st.sr.hip}"`;
+    } else {
+      sEl.textContent = '18+';
+      sEl.style.fontSize = '60px';
+      shEl.textContent = 'Extended range';
+    }
+
+    // Smart contextual notice alerts based on missing plus sizing parameters for Skirts
+    if (!st.pr && !st.sr) {
+      note.style.display='block';
+      note.textContent='Your measurement is outside our standard chart framework. Tap WhatsApp and our pattern team will assist you with a bespoke build!';
+    } else if (!st.sr && st.pr) {
+      note.style.display='block';
+      note.textContent='Plus sizes are fully loaded for Project Black Trousers! For Skirts matching this measurement profile, tap WhatsApp to coordinate direct fulfillment.';
+    } else {
+      note.style.display='none';
+    }
+    
+    if (st.prod) pbBuildMsg();
+  };
+
+  window.pbSelect = function(p) {
+    st.prod = p;
+    ['t','s','b'].forEach(id => {
+      const btn = document.getElementById('pb-btn-'+id);
+      if (id===p) {
+        btn.style.background='#0A0A0A';
+        btn.style.color='#fff';
+        btn.style.borderColor='#0A0A0A';
+      } else {
+        btn.style.background='var(--color-background-primary)';
+        btn.style.color='var(--color-text-primary)';
+        btn.style.borderColor='var(--color-border-secondary)';
+      }
+    });
+    pbBuildMsg();
+  };
+
+  function pbBuildMsg() {
+    if (!st.hip || !st.prod) return;
+    const p = st.pr, s = st.sr;
+    let prod='', sizes='';
+    if (st.prod==='t') {
+      prod='Trousers';
+      sizes=p?`Size ${p.size}`:'Size 24+ (Special Request)';
+    } else if (st.prod==='s') {
+      prod='Skirts';
+      sizes=s?`Size ${s.size}`:'Size 18+ (Special Request)';
+    } else {
+      prod='Trousers + Skirts';
+      sizes=(p?`Trousers: ${p.size}`:'Trousers: 24+')+'\n'+(s?`Skirts: ${s.size}`:'Skirts: 18+');
+    }
+    const msg = `Hi Project BLACK! 🖤\n\nI'd like to pre-order:\nProduct: ${prod}\n${st.prod==='b'?sizes:`Size: ${sizes}`}\nHip measurement: ${st.hip}"\n\nPlease confirm availability and payment. Thank you!`;
+    st.msg = msg;
+    document.getElementById('pb-msgtext').textContent = msg;
+    document.getElementById('pb-msgblock').style.display = 'block';
+  }
+
+  window.pbWhatsApp = function() {
+    if (!st.msg) return;
+    window.open('https://wa.me/18687950723?text='+encodeURIComponent(st.msg),'_blank');
+  };
+
+  window.pbCopy = function() {
+    if (!st.msg) return;
+    const btn = document.getElementById('pb-copybtn');
+    const orig = btn.innerHTML;
+    const tryClip = () => {
+      btn.innerHTML = '<span style="font-size:15px;">✓</span>COPIED!';
+      btn.style.background='#0A0A0A'; btn.style.color='#fff'; btn.style.borderColor='#0A0A0A';
+      setTimeout(()=>{ btn.innerHTML=orig; btn.style.background='var(--color-background-primary)'; btn.style.color='var(--color-text-primary)'; btn.style.borderColor='var(--color-border-secondary)'; },2200);
+    };
+    try {
+      navigator.clipboard.writeText(st.msg).then(tryClip).catch(()=>{
+        const ta=document.createElement('textarea');
+        ta.value=st.msg; ta.style.cssText='position:fixed;opacity:0;top:0;left:0;';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); tryClip(); } catch(e){}
+        document.body.removeChild(ta);
+      });
+    } catch(e) {}
+  };
+
+  let chartOpen = false;
+  window.pbToggle = function() {
+    chartOpen=!chartOpen;
+    document.getElementById('pb-chart').style.display=chartOpen?'block':'none';
+    document.getElementById('pb-charticon').textContent=chartOpen?'−':'+';
+  };
+
+  function buildChart(data, elId) {
+    const el = document.getElementById(elId);
+    data.forEach((row,i) => {
+      const div=document.createElement('div');
+      div.style.cssText=`display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);`;
+      const sz=document.createElement('span');
+      sz.style.cssText="font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--color-text-primary);letter-spacing:0.5px;";
+      sz.textContent = row.size.includes('Plus') ? row.size.toUpperCase() : `SIZE ${row.size}`;
+      const hp=document.createElement('span');
+      hp.style.cssText="font-size:11px;color:var(--color-text-secondary);font-weight:500;";
+      hp.textContent=`Hip ${row.hip}"`;
+      div.appendChild(sz); div.appendChild(hp);
+      el.appendChild(div);
+    });
+  }
+  buildChart(PANTS,'pb-pchart');
+  buildChart(SKIRTS,'pb-schart');
+})();
+</script>
